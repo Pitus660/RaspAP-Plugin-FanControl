@@ -108,7 +108,9 @@ class PWM:
 
     def set(self, percent):
         if percent in (0, 100):
-            lgpio.tx_pwm(self.handle, self.pin, 0, 0)
+            # Stopping idle PWM raises LG_BAD_PWM_MICROS in lgpio.
+            if lgpio.tx_busy(self.handle, self.pin, lgpio.TX_PWM):
+                lgpio.tx_pwm(self.handle, self.pin, 0, 0)
             lgpio.gpio_write(self.handle, self.pin, int(percent == 100))
         else:
             lgpio.tx_pwm(self.handle, self.pin, 250, percent)
