@@ -1,0 +1,14 @@
+[Unit]
+Description=RaspAP Raspberry Pi PWM fan controller
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/share/raspap-fan-control/current/libexec/controller.py run
+Restart=always
+RestartSec=3
+RuntimeDirectory=raspap-fan-control
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target

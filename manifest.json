@@ -1,0 +1,14 @@
+{
+  "name": "Fan Control",
+  "version": "v1.1.0",
+  "description": "Manage Raspberry Pi fan speed, temperature curves and quiet hours.",
+  "author": "Fan Control contributors",
+  "plugin_uri": "https://github.com/Pitus660/RaspAP-Plugin-FanControl",
+  "plugin_docs": "https://github.com/Pitus660/RaspAP-Plugin-FanControl#readme",
+  "license": "GPL-3.0-only",
+  "namespace": "RaspAP\\Plugins\\FanControl",
+  "default_locale": "en_US",
+  "icon": "fas fa-fan",
+  "install_path": "plugins",
+  "manifest_version": "1.0"
+}
